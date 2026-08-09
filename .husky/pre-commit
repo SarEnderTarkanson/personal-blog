@@ -1,0 +1,8 @@
+staged_env_files=$(git diff --cached --name-only | grep -E '(^|/)\.env(\..*)?$' | grep -vE '\.env\.example$' || true)
+
+if [ -n "$staged_env_files" ]; then
+  echo "Refusing to commit: staged .env file(s) detected (should never be committed):"
+  echo "$staged_env_files"
+  echo "If this is a false positive, unstage it or rename it."
+  exit 1
+fi

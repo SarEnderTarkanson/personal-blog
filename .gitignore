@@ -1,0 +1,47 @@
+# --- secrets: never committed, ever ---
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+!api/app/**/*.key.py
+
+# --- private/local-only notes (not for the public repo) ---
+*.local.md
+NOTES.local.md
+/notes/
+
+# --- Node / Next.js (web) ---
+web/node_modules/
+web/.next/
+web/out/
+web/build/
+web/.turbo/
+web/next-env.d.ts
+web/*.tsbuildinfo
+node_modules/
+
+# --- Python / FastAPI (api) ---
+api/.venv/
+api/venv/
+api/__pycache__/
+api/**/__pycache__/
+api/*.pyc
+api/.pytest_cache/
+api/.ruff_cache/
+api/.mypy_cache/
+api/htmlcov/
+api/.coverage
+api/*.db
+api/*.egg-info/
+
+# --- OS / editor ---
+.DS_Store
+Thumbs.db
+.vscode/*
+!.vscode/extensions.json
+.idea/
+
+# --- logs ---
+*.log
+npm-debug.log*

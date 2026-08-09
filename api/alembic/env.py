@@ -3,13 +3,12 @@ from logging.config import fileConfig
 
 from sqlalchemy import pool
 from sqlalchemy.engine import Connection
-from sqlalchemy.ext.asyncio import async_engine_from_config
 
 from alembic import context
 
 # Import models so they register on Base.metadata before autogenerate runs.
 from app.core.config import get_settings
-from app.core.db import Base
+from app.core.db import Base, build_engine
 from app.models import post_view  # noqa: F401
 
 config = context.config
@@ -40,11 +39,11 @@ def do_run_migrations(connection: Connection) -> None:
 
 
 async def run_migrations_online() -> None:
-    connectable = async_engine_from_config(
-        config.get_section(config.config_ini_section, {}),
-        prefix="sqlalchemy.",
-        poolclass=pool.NullPool,
-    )
+    # Reuses the app's own engine-building logic (asyncpg driver
+    # normalization, SSL setup) instead of letting alembic construct its own
+    # engine from the raw ini config — that path bypassed both fixes and
+    # broke the Render deploy.
+    connectable = build_engine(get_settings().database_url, poolclass=pool.NullPool)
 
     async with connectable.connect() as connection:
         await connection.run_sync(do_run_migrations)

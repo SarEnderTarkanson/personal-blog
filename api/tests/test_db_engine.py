@@ -21,6 +21,15 @@ def test_non_asyncpg_url_is_left_untouched():
     assert connect_args == {}
 
 
+def test_bare_postgresql_url_is_normalized_to_asyncpg():
+    url, connect_args = _asyncpg_connect_args(
+        "postgresql://user:pw@host.neon.tech/db?sslmode=require"
+    )
+    assert url.startswith("postgresql+asyncpg://")
+    assert "sslmode" not in url
+    assert isinstance(connect_args["ssl"], ssl.SSLContext)
+
+
 def test_build_engine_works_end_to_end_for_both_dialects():
     pg_engine = _build_engine("postgresql+asyncpg://user:pw@host.neon.tech/db?sslmode=require")
     assert "sslmode" not in str(pg_engine.url)

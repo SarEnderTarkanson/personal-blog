@@ -11,6 +11,13 @@ settings = get_settings()
 
 
 def _asyncpg_connect_args(database_url: str) -> tuple[str, dict]:
+    # Providers (Neon included) hand out bare `postgresql://` connection
+    # strings, which makes SQLAlchemy default to the psycopg2 (sync) driver —
+    # not installed here, since this app is async end to end. Normalize to
+    # the asyncpg driver rather than relying on every env var edit to
+    # remember the `+asyncpg` suffix.
+    if database_url.startswith("postgresql://"):
+        database_url = "postgresql+asyncpg://" + database_url[len("postgresql://") :]
     if not database_url.startswith("postgresql+asyncpg://"):
         return database_url, {}
     # asyncpg's connect() takes an ssl.SSLContext via connect_args, not a

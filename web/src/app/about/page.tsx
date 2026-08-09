@@ -15,9 +15,7 @@ export default function AboutPage() {
           site is for.
         </p>
         <p>
-          Find me on{" "}
-          <a href={site.github}>GitHub</a> or{" "}
-          <a href={site.linkedin}>LinkedIn</a>.
+          Find me on <a href={site.github}>GitHub</a>.
         </p>
       </div>
     </div>

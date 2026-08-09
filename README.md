@@ -49,5 +49,5 @@ Runs at http://localhost:8000. Health check: `GET /health`.
 
 ```bash
 cd api && pytest
-cd web && npm run lint && npx tsc --noEmit && npm run build
+cd web && npm run lint && npm run build   # build includes the TypeScript check
 ```

@@ -22,7 +22,10 @@ jobs:
           cache-dependency-path: web/package-lock.json
       - run: npm ci
       - run: npm run lint
-      - run: npx tsc --noEmit
+      # `next build` runs a full TypeScript check itself, using the types it
+      # generates during the build (e.g. LayoutProps/PageProps). A standalone
+      # `tsc --noEmit` here would run before those types exist and fail on a
+      # clean checkout, so build is the type-check step.
       - run: npm run build
 
   api:

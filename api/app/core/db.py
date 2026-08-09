@@ -31,12 +31,15 @@ def _asyncpg_connect_args(database_url: str) -> tuple[str, dict]:
     return cleaned_url, {"ssl": ssl.create_default_context()}
 
 
-def _build_engine(database_url: str):
+def build_engine(database_url: str, **engine_kwargs):
+    """Shared by the app and by alembic/env.py, so both build connections
+    the same way instead of alembic maintaining a second, driftable copy of
+    this logic."""
     cleaned_url, connect_args = _asyncpg_connect_args(database_url)
-    return create_async_engine(cleaned_url, echo=False, connect_args=connect_args)
+    return create_async_engine(cleaned_url, echo=False, connect_args=connect_args, **engine_kwargs)
 
 
-engine = _build_engine(settings.database_url)
+engine = build_engine(settings.database_url)
 async_session_factory = async_sessionmaker(engine, expire_on_commit=False)
 
 

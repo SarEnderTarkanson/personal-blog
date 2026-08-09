@@ -11,9 +11,11 @@ export function Footer() {
           <a href={site.github} className="hover:text-black dark:hover:text-white">
             GitHub
           </a>
-          <a href={site.linkedin} className="hover:text-black dark:hover:text-white">
-            LinkedIn
-          </a>
+          {site.linkedin && (
+            <a href={site.linkedin} className="hover:text-black dark:hover:text-white">
+              LinkedIn
+            </a>
+          )}
         </div>
       </div>
     </footer>

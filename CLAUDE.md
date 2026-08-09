@@ -12,7 +12,10 @@ features on `main`.
 - **`/api`** — FastAPI (Python 3.12, SQLAlchemy 2.0 async, Alembic, Postgres
   in prod / SQLite in dev+tests). Layered as `routers/` → `services/` →
   `repositories/`. Exists for things that don't fit in git-versioned
-  content (currently: per-post view counts). Deployed separately from `/web`.
+  content (currently: per-post view counts). Deployed separately from `/web`
+  to Render's free tier (config in `render.yaml`), kept warm by the
+  `keep-alive` GitHub Actions workflow so a free-tier sleep doesn't turn into
+  a 30-60s cold start on a recruiter's first click.
 - Content lives in git, not a CMS. **Publishing a post = adding an `.mdx`
   file and opening a PR** — see the `new-post` skill.
 

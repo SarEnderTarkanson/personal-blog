@@ -34,6 +34,8 @@ it anyway.
   conforming commit messages are rejected, not just discouraged.
 - **Branch protection on `main`**: PR required, CI must pass (web lint +
   typecheck + build, api lint + test) before merge, squash-merge only.
+- **Delete the feature branch after merge.** Keeps the branch list signal,
+  not noise, on a public repo.
 - **No force-push to `main`**, no `--no-verify` to skip hooks.
 - Don't `git add -A` / `git add .` blindly — review what's staged.
 

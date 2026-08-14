@@ -51,3 +51,12 @@ Runs at http://localhost:8000. Health check: `GET /health`.
 cd api && pytest
 cd web && npm run lint && npm run build   # build includes the TypeScript check
 ```
+
+## Deployment
+
+- `web/` deploys to [Vercel](https://vercel.com), root directory `web`,
+  triggered on every push to `main`.
+- `api/` deploys to [Render](https://render.com) (config in
+  [`render.yaml`](./render.yaml)), kept warm by the `keep-alive` GitHub
+  Actions workflow so the free tier doesn't cold-start on a recruiter's
+  first click.
